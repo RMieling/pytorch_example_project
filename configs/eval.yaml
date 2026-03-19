@@ -1,0 +1,29 @@
+# @package _global_
+
+defaults:
+  - _self_
+  - data: OCT_1D_testSplit # choose datamodule with `test_dataloader()` for evaluation
+  - model: null
+  - logger: 
+    - wandb
+  - trainer: default
+  - paths: default
+  - extras: default
+  - hydra: default
+
+task_name: "eval"
+
+tags: ["dev"]
+
+# passing checkpoint path is necessary for evaluation
+ckpt_path: ???
+
+logger:
+  wandb:
+    # tags: ${tags}
+    group: "eval_cval"
+
+# save all predictions on test set to pkl
+pickle_preds: True
+# Plot sample trajectories directly to wandb
+plot_individual_samples: True

@@ -1,0 +1,20 @@
+_target_: src.data.Datamodule_OCT_1D.OCT_datamodule
+
+defaults:
+  - OCT_1D_base
+
+cfg:
+  name: OCT
+  data_dir: ${paths.data_dir}
+  fold: 0
+  path:
+    base: ${paths.data_dir}splits/nestedCVALNew/outerFold0/
+    OCT: 
+      train: 
+        - ${data.cfg.path.base}train_fold${data.cfg.fold}.csv
+
+      val: 
+        - ${data.cfg.path.base}val_fold${data.cfg.fold}.csv
+
+      test: ${data.cfg.path.base}test.csv
+    

@@ -1,0 +1,20 @@
+_target_: src.models.OCT_nD.OCT_nD
+
+cfg:
+  name: resnetXY
+  layers: [3, 4, 6, 3]   # ResNet18 = [2, 2, 2, 2], ResNet34 = [3, 4, 6, 3]
+  lr: 5e-4
+  optim : Adam
+  LR_Scheduler: plateau
+  batch_size: 128
+
+  # num_input_channels: 1
+  sequence_length: ${data.cfg.sequence_length}
+  data_type: ${data.cfg.data_type}
+  model_type: real
+
+  # general training
+  plot_individual_samples: ${plot_individual_samples}
+  pickle_preds: ${pickle_preds}
+
+  

@@ -1,0 +1,40 @@
+# local data, templates and env files
+configs/local/default.yaml
+/data/
+/logs/
+wandb/
+.env
+
+# Data & Models
+*.h5
+*.tar
+*.tar.gz
+
+# local plots
+debug_plot.png
+*.png
+
+# VisualStudioCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+**/.vscode
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# # JetBrains
+# .idea/
+
+# # Aim logging
+# .aim
+
+

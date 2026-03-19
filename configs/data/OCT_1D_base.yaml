@@ -1,0 +1,30 @@
+_target_: src.data.Datamodule_OCT_1D.OCT_datamodule
+
+cfg:
+  # Loading parameters
+  preload: True
+  num_workers: 4
+  batch_size: ${model.cfg.batch_size}
+  droplast: True
+
+  # H5 Dataset variables
+  # dataset_name: ['octInt', 'octPhase']  # ['octInt', 'octPhase', 'octRaw'] 
+  data_type: 'only_int' # 'only_int', 'only_phase', 'int_and_phase'
+  model_type: ${model.cfg.model_type}
+
+  # lowpass filter force labels
+  filter_forces: True
+  # relative force labels ober sequence length
+  relative_forces: False
+  # Define sequence length for each input, will affect model dimension 1D vs 2D
+  sequence_length: 512
+
+  # randomly flip temporal axis of sequence during training
+  aug_temporal_flip: True
+
+  # Normalization settings
+  zero_one_normalize_real: True
+
+  # spatial_dims: ${model.cfg.spatial_dims}
+  # nPaths: ${model.cfg.nPaths}
+

@@ -1,0 +1,44 @@
+# @package _global_
+
+# to execute this experiment run:
+# python train.py experiment=example
+
+defaults:
+  - override /data: OCT_1D_testSplit
+  - override /model: siamese_resnetXY
+  - override /callbacks: default
+  - override /trainer: default
+  - override /logger: # where to log your runs 
+    - wandb # saves runs to wandb
+    - csv # saves runs to csv file in the model directory
+
+# all parameters below will be merged with parameters from default configurations set above
+# this allows you to overwrite only specified parameters
+
+data:
+  cfg:
+    data_type: 'int_and_phase'
+    relative_forces: True
+    filter_forces: True
+
+model:
+  cfg:
+    batch_size: 32
+    
+trainer:
+  min_epochs: 1
+  max_epochs: 100
+  # gradient_clip_val: 0.5
+
+tags: ["resnet","new_runs_relative","new_outer_folds_23"]
+
+logger:
+  wandb:
+    tags: ${tags}
+    group: "args"
+
+seed: 123
+
+
+
+
